@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Gizi Balita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #c4b5fd; /* Ungu pastel */
+            font-family: 'Press Start 2P', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #000;
+        }
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border: 4px solid #000;
+            box-shadow: 12px 12px 0px #000;
+            max-width: 450px;
+            width: 90%;
+        }
+        h2 {
+            font-size: 18px;
+            text-align: center;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+        label {
+            font-size: 10px;
+            display: block;
+            margin-bottom: 10px;
+            margin-top: 25px;
+        }
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid #000;
+            box-sizing: border-box;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            background-color: #f8fafc;
+            outline: none;
+        }
+        input:focus, select:focus {
+            background-color: #fef08a; /* Kuning terang saat fokus */
+        }
+        button {
+            width: 100%;
+            padding: 18px;
+            margin-top: 35px;
+            background-color: #ef4444; /* Merah brutalist */
+            color: white;
+            border: 3px solid #000;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 6px 6px 0px #000;
+            transition: all 0.1s;
+        }
+        button:active {
+            box-shadow: 0px 0px 0px #000;
+            transform: translate(6px, 6px);
+        }
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #4ade80; /* Hijau terang */
+            border: 3px solid #000;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.8;
+            box-shadow: 6px 6px 0px #000;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>[ ML GIZI BALITA ]</h2>
+    
+    <form action="/predict" method="POST">
+        <label for="umur">UMUR (BULAN):</label>
+        <input type="number" id="umur" name="umur" required placeholder="Cth: 24">
+
+        <label for="jenis_kelamin">JENIS KELAMIN:</label>
+        <select id="jenis_kelamin" name="jenis_kelamin">
+            <option value="0">LAKI-LAKI</option>
+            <option value="1">PEREMPUAN</option>
+        </select>
+
+        <label for="tinggi">TINGGI BADAN (CM):</label>
+        <input type="number" step="0.1" id="tinggi" name="tinggi" required placeholder="Cth: 85.5">
+
+        <button type="submit">ANALISIS SEKARANG</button>
+    </form>
+
+    {% if hasil_prediksi is defined %}
+    <div class="result">
+        STATUS GIZI:<br><br>
+        <strong>{{ hasil_prediksi }}</strong>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
