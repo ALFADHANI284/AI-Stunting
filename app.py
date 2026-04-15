@@ -20,7 +20,7 @@ def predict():
         tinggi = float(request.form['tinggi'])
         
         # Susun data input menjadi DataFrame
-        input_data = pd.DataFrame([[umur, jenis_kelamin, tinggi]], columns=['Umur', 'Jenis_Kelamin', 'Tinggi_Badan'])
+        input_data = [[umur, jenis_kelamin, tinggi]]
         
         # Normalisasi dan Prediksi
         input_scaled = scaler.transform(input_data)
