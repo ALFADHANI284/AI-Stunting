@@ -1,0 +1,14 @@
+1. Install Python ke versi yang terbaru : https://www.python.org/downloads/ 
+2. download file dari google colab yang berisi ai tersebut ke format file .PKL, menggunakan command 
+	import joblib
+	# simpan model training
+	joblib.dump(knn, 'model_knn.pkl')
+	# simpan scaler, sangat penting : jika menggunakan labelencoder minmacscaler
+	joblib.dump(scaler, 'scaler.pkl')
+3. membuat dan menggunakan virtual environment dengan cara : python -m venv env, lalu env\Scripts\activate (di folder projet)
+4. install library flask, scikit-learn, pandas, dan joblib : pip install Flask scikit-learn pandas joblib
+5. masukan file .pkl, dan juga scaler.pkl ke folder yang telah di install flask
+6. buat folder tempaltes(untuk index, atau tampilan)
+7. membuat file app.py (untuk routing utama)
+8. menjalankan server : app.py (atau sesuai dengan nama file / folder yang akan dijalankan)
+9. membuka local host : http://127.0.0.1:5000
